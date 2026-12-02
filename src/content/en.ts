@@ -60,6 +60,28 @@ export const en: Content = {
     cta: 'Read the case study',
     shotAlt: "Doit's Today screen: the daily verdict with readiness, HRV and sleep, next to the planned session",
   },
+  building: {
+    heading: 'Also building',
+    note: 'Not finished yet. Shown as it stands today.',
+    items: [
+      {
+        name: 'iPROVA',
+        tagline: 'Operations platform for a law firm',
+        status: 'In progress',
+        period: 'Jul 2026 to now',
+        role: 'Design and engineering',
+        summary:
+          'The public site, a client area and the internal panel of a criminal law firm in Colombia, plus an AI analyzer for urgent constitutional claims (tutelas), which have court deadlines counted in hours and days.',
+        points: [
+          'Internal panel for cases, tasks per team member and fee tracking, with role-based access.',
+          'Client area where each client signs in to follow their case and download payment receipts as PDF.',
+          'Analyzer that reads the PDF of a claim with the Claude API, validates the structured result against a schema, computes the response deadline in Colombian business days and drafts the reply as a Word document for the lawyer to complete.',
+          'Every milestone starts as a written spec and an architecture decision record, and lands through pull requests with CI.',
+        ],
+        stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'Drizzle', 'Auth.js', 'Claude API', 'Vitest', 'Playwright'],
+      },
+    ],
+  },
   experience: {
     heading: 'Experience',
     roles: [

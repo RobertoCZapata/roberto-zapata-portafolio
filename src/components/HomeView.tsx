@@ -79,7 +79,39 @@ export function HomeView({ lang, t }: Props) {
           </div>
         </section>
 
-        <section id="experience" className="section" aria-labelledby="experience-title">
+        <section id="building" className="section" aria-labelledby="building-title">
+          <div className="wrap">
+            <div className="section-head">
+              <h2 id="building-title" className="display">
+                {t.building.heading}
+              </h2>
+              <p>{t.building.note}</p>
+            </div>
+            {t.building.items.map((item) => (
+              <article key={item.name} className="role">
+                <div className="role-when">
+                  <span className="status">{item.status}</span>
+                  <span className="label">{item.period}</span>
+                  <span className="label">{item.role}</span>
+                </div>
+                <div>
+                  <h3>
+                    {item.name} <span>· {item.tagline}</span>
+                  </h3>
+                  <p className="role-summary">{item.summary}</p>
+                  <ul className="points">
+                    {item.points.map((point) => (
+                      <li key={point}>{point}</li>
+                    ))}
+                  </ul>
+                  <p className="stack label">{item.stack.join(' · ')}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="experience" className="section" aria-labelledby="experience-title" style={{ paddingTop: 0 }}>
           <div className="wrap">
             <div className="section-head">
               <h2 id="experience-title" className="display">
