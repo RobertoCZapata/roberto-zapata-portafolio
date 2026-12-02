@@ -15,6 +15,7 @@ export interface Split {
 export interface ClientWork {
   client: string
   context: string
+  stats?: { value: string; label: string }[]
   points: string[]
 }
 
@@ -25,7 +26,8 @@ export interface Role {
   place: string
   summary?: string
   clients?: ClientWork[]
-  points?: string[]
+  /** Earlier roles are told in one line. */
+  line?: string
 }
 
 export interface Shot {

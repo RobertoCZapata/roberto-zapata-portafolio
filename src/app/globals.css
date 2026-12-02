@@ -437,7 +437,55 @@ ol {
 }
 
 .client {
-  margin-top: 1.4rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 12rem;
+  column-gap: 2.5rem;
+  align-items: start;
+  margin-top: 1.6rem;
+}
+
+.client h4 {
+  grid-column: 1 / -1;
+}
+
+/* The client's headline numbers sit in the right-hand column, like splits on a results sheet. */
+.client-stats {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 0.7rem;
+  padding-left: 1.25rem;
+  border-left: 1px solid var(--rule);
+  font-variant-numeric: tabular-nums;
+}
+
+.client-stats dt {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 2.25rem;
+  line-height: 1;
+  color: var(--blue);
+}
+
+.client-stats dd {
+  margin-top: 0.15rem;
+  font-size: 0.85rem;
+  line-height: 1.35;
+  color: var(--dim);
+}
+
+/* Earlier roles: one row each. */
+.role.earlier {
+  grid-template-columns: 12rem 17rem minmax(0, 1fr);
+  align-items: baseline;
+  padding-block: 1.1rem;
+}
+
+.role.earlier h3 {
+  font-size: 1.05rem;
+}
+
+.role.earlier p {
+  font-size: 0.98rem;
 }
 
 .client h4 {
@@ -500,15 +548,16 @@ ol {
 
 .toolkit {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: 2rem clamp(2rem, 6vw, 5rem);
+  grid-template-columns: minmax(0, 6fr) minmax(0, 4fr) minmax(0, 3fr);
+  gap: 2rem clamp(2rem, 4vw, 3.5rem);
+  align-items: start;
   padding-top: 1.75rem;
 }
 
 .kit-row {
   display: grid;
-  grid-template-columns: 11rem minmax(0, 1fr);
-  gap: 0.2rem 1.5rem;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  gap: 0.2rem 1.25rem;
   padding-block: 0.8rem;
   border-bottom: 1px solid var(--rule);
 }
@@ -856,7 +905,44 @@ ol {
 
 /* ---------- narrow screens ---------- */
 
+@media (max-width: 1000px) {
+  .toolkit {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .toolkit > dl {
+    grid-column: 1 / -1;
+  }
+  .role.earlier {
+    grid-template-columns: 12rem minmax(0, 1fr);
+  }
+  .role.earlier p {
+    grid-column: 2;
+  }
+}
+
 @media (max-width: 760px) {
+  .client,
+  .role.earlier {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .role.earlier p {
+    grid-column: auto;
+  }
+  .client-stats {
+    order: -1;
+    grid-column: 1 / -1;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 1rem;
+    padding-left: 0;
+    border-left: 0;
+  }
+  .client h4 {
+    order: -2;
+  }
+  .client-stats dt {
+    font-size: 1.9rem;
+  }
   .split {
     grid-template-columns: minmax(0, 1fr);
   }

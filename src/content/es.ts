@@ -98,13 +98,16 @@ export const es: Content = {
           {
             client: 'Ticketmaster (Live Nation)',
             context: 'Event Discovery Platform · actual',
+            stats: [
+              { value: '−35%', label: 'tiempo de carga' },
+              { value: '85%+', label: 'cobertura de pruebas' },
+              { value: '−40%', label: 'solicitudes al servidor' },
+            ],
             points: [
-              'Reduje 35% el tiempo de carga en páginas de eventos de alto tráfico con code splitting, rutas con carga diferida y optimización de renders, mejorando LCP y CLS.',
-              'Subí la cobertura de pruebas a más de 85% con Jest y React Testing Library, Cypress para los flujos de compra y Playwright para regresión entre navegadores. Los incidentes en producción bajaron 30%.',
-              'Refactoricé la obtención de datos con Redux Toolkit y caché de RTK Query, con cerca de 40% menos solicitudes al servidor.',
-              'Construyo y mantengo más de 50 componentes reutilizables en TypeScript estricto, en un monorepo de npm workspaces con CI en GitHub Actions.',
+              'Aceleré las páginas de eventos de alto tráfico con code splitting, rutas con carga diferida, optimización de renders y caché de RTK Query, mejorando LCP y CLS.',
+              'Armé las suites de pruebas: Jest y React Testing Library, Cypress para los flujos de compra y Playwright para regresión entre navegadores. Los incidentes en producción bajaron 30%.',
+              'Construyo y mantengo más de 50 componentes reutilizables en TypeScript estricto, en un monorepo de npm workspaces con CI en GitHub Actions. También soy mentor de un ingeniero del equipo.',
               'Entregué los módulos de Face Value Resale y ofertas Platinum, los encabezados de Smart Queue y el tracking de ecommerce en GA4 para ventas internacionales.',
-              'Soy mentor de un ingeniero del equipo.',
             ],
           },
           {
@@ -118,8 +121,9 @@ export const es: Content = {
           {
             client: 'L’Occitane NA y Palacio de Hierro',
             context: 'Salesforce B2C Commerce Cloud',
+            stats: [{ value: '~12%', label: 'más conversión en L’Occitane NA' }],
             points: [
-              'Refactoricé el checkout en componentes y añadí un módulo de productos sugeridos, que contribuyó a un aumento de ~12% en conversión en L’Occitane NA.',
+              'Refactoricé el checkout en componentes y añadí un módulo de productos sugeridos.',
               'Implementé correcciones de accesibilidad ADA y WCAG 2.1 AA en páginas de aterrizaje con HTML semántico y ARIA.',
             ],
           },
@@ -130,31 +134,28 @@ export const es: Content = {
         title: 'Frontend Developer',
         period: 'Dic 2020 a abr 2021',
         place: 'Remoto',
-        points: [
-          'Construí flujos de validación para más de 10 formularios financieros con React Hook Form y Yup, con 30% menos errores de ingreso.',
-          'Migré más de 30 componentes de clase a Hooks y Context API, y resolví más de 50 errores específicos de iOS en la web móvil.',
-        ],
+        line: 'Flujos de validación para más de 10 formularios financieros con React Hook Form y Yup, con 30% menos errores de ingreso. Migré más de 30 componentes de clase a Hooks y corregí más de 50 errores específicos de iOS.',
       },
       {
         company: 'Tecno.co',
         title: 'Frontend Developer',
         period: 'Feb 2020 a dic 2020',
         place: 'Colombia',
-        points: ['Reconstruí la interfaz de más de 4 plataformas internas con Atomic Design, Angular y Bootstrap.'],
+        line: 'Reconstruí la interfaz de más de 4 plataformas internas con Atomic Design, Angular y Bootstrap.',
       },
       {
         company: 'ASOPENESSA',
         title: 'Frontend Developer',
         period: 'Ene 2019 a feb 2020',
         place: 'Colombia',
-        points: ['Refactoricé más de 20 componentes de clase a React Hooks y construí formularios reutilizables con Formik y Yup.'],
+        line: 'Refactoricé más de 20 componentes de clase a React Hooks y construí formularios reutilizables con Formik y Yup.',
       },
       {
         company: 'Droes',
         title: 'Junior Frontend Developer',
         period: 'Ene 2018 a dic 2018',
         place: 'Colombia',
-        points: ['Construí más de 10 módulos de interfaz con React y Redux para tres sistemas internos de gestión.'],
+        line: 'Construí más de 10 módulos de interfaz con React y Redux para tres sistemas internos de gestión.',
       },
     ],
   },
