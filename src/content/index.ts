@@ -4,7 +4,7 @@ import type { Content, Lang } from './types'
 
 export * from './types'
 
-export const SITE_URL = 'https://roberto-zapata-portafolio.vercel.app'
+export const SITE_URL = 'https://robertozapata.vercel.app'
 
 export const profile = {
   name: 'Roberto Zapata',
