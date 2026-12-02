@@ -42,6 +42,11 @@ export interface Content {
   hero: { before: string; marked: string; lede: string }
   splits: { heading: string; note: string; items: Split[] }
   doitTeaser: { eyebrow: string; title: string; body: string; cta: string; shotAlt: string }
+  building: {
+    heading: string
+    note: string
+    items: { name: string; tagline: string; status: string; period: string; role: string; summary: string; points: string[]; stack: string[] }[]
+  }
   experience: { heading: string; roles: Role[] }
   toolkit: {
     heading: string

@@ -418,6 +418,24 @@ ol {
   background: var(--blue);
 }
 
+/* ---------- in progress ---------- */
+
+.status {
+  align-self: flex-start;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--hi);
+  color: var(--hi-ink);
+  padding: 0.15rem 0.5rem;
+}
+
+.stack {
+  margin-top: 1.1rem;
+  line-height: 1.7;
+}
+
 /* ---------- toolkit ---------- */
 
 .toolkit {

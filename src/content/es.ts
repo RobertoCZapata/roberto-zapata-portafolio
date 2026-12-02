@@ -60,6 +60,28 @@ export const es: Content = {
     cta: 'Leer el caso de estudio',
     shotAlt: 'Pantalla Hoy de Doit: el veredicto del día con readiness, HRV y sueño, junto a la sesión planificada',
   },
+  building: {
+    heading: 'También construyo',
+    note: 'Aún sin terminar. Se muestra como está hoy.',
+    items: [
+      {
+        name: 'iPROVA',
+        tagline: 'Plataforma de operación para una firma de abogados',
+        status: 'En construcción',
+        period: 'Jul 2026 a hoy',
+        role: 'Diseño e ingeniería',
+        summary:
+          'El sitio público, el área de clientes y el panel interno de una firma de abogados penalistas en Colombia, más un analizador con IA para acciones de tutela, que tienen plazos judiciales contados en horas y días.',
+        points: [
+          'Panel interno de casos, tareas por responsable y seguimiento de honorarios, con acceso por roles.',
+          'Área de clientes donde cada cliente ingresa para seguir su caso y descargar los comprobantes de sus abonos en PDF.',
+          'Analizador que lee el PDF de una tutela con la API de Claude, valida el resultado estructurado contra un esquema, calcula el plazo de respuesta en días hábiles de Colombia y redacta la contestación en Word para que el abogado la complete.',
+          'Cada hito empieza como una especificación escrita y un registro de decisión de arquitectura, y entra por pull requests con CI.',
+        ],
+        stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'Drizzle', 'Auth.js', 'Claude API', 'Vitest', 'Playwright'],
+      },
+    ],
+  },
   experience: {
     heading: 'Experiencia',
     roles: [
