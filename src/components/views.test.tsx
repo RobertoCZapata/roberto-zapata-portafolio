@@ -16,7 +16,14 @@ describe.each(LANGS)('HomeView (%s)', (lang) => {
 
   it('lists every split and every role', () => {
     render(<HomeView lang={lang} t={t} />)
-    for (const split of t.splits.items) expect(screen.getByText(split.value)).toBeInTheDocument()
+    const results = within(screen.getByRole('region', { name: t.splits.heading }))
+    for (const split of t.splits.items) expect(results.getByText(split.value)).toBeInTheDocument()
+    for (const role of t.experience.roles) {
+      for (const client of role.clients ?? []) {
+        for (const stat of client.stats ?? []) expect(screen.getByText(stat.label)).toBeInTheDocument()
+      }
+      if (role.line) expect(screen.getByText(role.line)).toBeInTheDocument()
+    }
     for (const item of t.building.items) expect(screen.getByRole('heading', { name: new RegExp(item.name) })).toBeInTheDocument()
     for (const role of t.experience.roles) expect(screen.getByRole('heading', { name: new RegExp(role.company) })).toBeInTheDocument()
   })

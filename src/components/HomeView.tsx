@@ -125,40 +125,56 @@ export function HomeView({ lang, t }: Props) {
                 {t.experience.heading}
               </h2>
             </div>
-            {t.experience.roles.map((role) => (
-              <article key={role.company} className="role">
-                <div className="role-when">
-                  <span className="label">{role.period}</span>
-                  <span className="label">{role.place}</span>
-                </div>
-                <div>
+            {t.experience.roles.map((role) =>
+              role.clients ? (
+                <article key={role.company} className="role">
+                  <div className="role-when">
+                    <span className="label">{role.period}</span>
+                    <span className="label">{role.place}</span>
+                  </div>
+                  <div>
+                    <h3>
+                      {role.company} <span>· {role.title}</span>
+                    </h3>
+                    {role.summary && <p className="role-summary">{role.summary}</p>}
+                    {role.clients.map((client) => (
+                      <div key={client.client} className="client">
+                        <h4>
+                          {client.client}
+                          <span>{client.context}</span>
+                        </h4>
+                        <ul className="points">
+                          {client.points.map((point) => (
+                            <li key={point}>{point}</li>
+                          ))}
+                        </ul>
+                        {client.stats && (
+                          <dl className="client-stats">
+                            {client.stats.map((stat) => (
+                              <div key={stat.label}>
+                                <dt>{stat.value}</dt>
+                                <dd>{stat.label}</dd>
+                              </div>
+                            ))}
+                          </dl>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </article>
+              ) : (
+                <article key={role.company} className="role earlier">
+                  <div className="role-when">
+                    <span className="label">{role.period}</span>
+                    <span className="label">{role.place}</span>
+                  </div>
                   <h3>
                     {role.company} <span>· {role.title}</span>
                   </h3>
-                  {role.summary && <p className="role-summary">{role.summary}</p>}
-                  {role.clients?.map((client) => (
-                    <div key={client.client} className="client">
-                      <h4>
-                        {client.client}
-                        <span>{client.context}</span>
-                      </h4>
-                      <ul className="points">
-                        {client.points.map((point) => (
-                          <li key={point}>{point}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  ))}
-                  {role.points && (
-                    <ul className="points">
-                      {role.points.map((point) => (
-                        <li key={point}>{point}</li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              </article>
-            ))}
+                  <p>{role.line}</p>
+                </article>
+              ),
+            )}
           </div>
         </section>
 
@@ -178,16 +194,16 @@ export function HomeView({ lang, t }: Props) {
                   </div>
                 ))}
               </dl>
+              <div className="aside-block">
+                <h3>{t.toolkit.certsHeading}</h3>
+                <p className="label">{t.toolkit.certsIssuer}</p>
+                <ul>
+                  {t.toolkit.certs.map((cert) => (
+                    <li key={cert}>{cert}</li>
+                  ))}
+                </ul>
+              </div>
               <div>
-                <div className="aside-block">
-                  <h3>{t.toolkit.certsHeading}</h3>
-                  <p className="label">{t.toolkit.certsIssuer}</p>
-                  <ul>
-                    {t.toolkit.certs.map((cert) => (
-                      <li key={cert}>{cert}</li>
-                    ))}
-                  </ul>
-                </div>
                 <div className="aside-block">
                   <h3>{t.toolkit.educationHeading}</h3>
                   <p>{t.toolkit.education}</p>

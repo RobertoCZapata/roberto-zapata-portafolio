@@ -98,13 +98,16 @@ export const en: Content = {
           {
             client: 'Ticketmaster (Live Nation)',
             context: 'Event Discovery Platform · current',
+            stats: [
+              { value: '−35%', label: 'page load time' },
+              { value: '85%+', label: 'test coverage' },
+              { value: '−40%', label: 'server requests' },
+            ],
             points: [
-              'Cut page load times by 35% on high-traffic event pages through code splitting, lazy-loaded routes and React render optimization, improving LCP and CLS.',
-              'Raised test coverage to 85%+ with Jest and React Testing Library, Cypress for ticket purchase flows and Playwright for cross-browser regression. Production incidents dropped 30%.',
-              'Refactored data fetching with Redux Toolkit and RTK Query caching, reducing server requests by about 40%.',
-              'Build and maintain 50+ reusable UI components in TypeScript strict mode, in an npm workspaces monorepo with GitHub Actions CI.',
+              'Sped up high-traffic event pages with code splitting, lazy-loaded routes, React render optimization and RTK Query caching, improving LCP and CLS.',
+              'Built the test suites: Jest and React Testing Library, Cypress for ticket purchase flows and Playwright for cross-browser regression. Production incidents dropped 30%.',
+              'Build and maintain 50+ reusable UI components in TypeScript strict mode, in an npm workspaces monorepo with GitHub Actions CI. I also mentor one engineer on the team.',
               'Shipped Face Value Resale and Platinum offer modules, Smart Queue request headers, and GA4 ecommerce tracking for international on-sales.',
-              'Mentor one engineer on the team.',
             ],
           },
           {
@@ -118,8 +121,9 @@ export const en: Content = {
           {
             client: "L'Occitane NA and Palacio de Hierro",
             context: 'Salesforce B2C Commerce Cloud',
+            stats: [{ value: '~12%', label: "conversion lift at L'Occitane NA" }],
             points: [
-              "Refactored legacy checkout code into components and added a suggested-products module, contributing to a ~12% increase in conversion at L'Occitane NA.",
+              'Refactored legacy checkout code into components and added a suggested-products module.',
               'Implemented ADA and WCAG 2.1 AA fixes across landing pages with semantic HTML and ARIA.',
             ],
           },
@@ -130,31 +134,28 @@ export const en: Content = {
         title: 'Frontend Developer',
         period: 'Dec 2020 to Apr 2021',
         place: 'Remote',
-        points: [
-          'Built validation flows for 10+ financial forms with React Hook Form and Yup, reducing user input errors by 30%.',
-          'Migrated 30+ class components to Hooks and Context API, and resolved 50+ iOS-specific bugs in the mobile web experience.',
-        ],
+        line: 'Validation flows for 10+ financial forms with React Hook Form and Yup, with 30% fewer input errors. Migrated 30+ class components to Hooks and fixed 50+ iOS-specific bugs.',
       },
       {
         company: 'Tecno.co',
         title: 'Frontend Developer',
         period: 'Feb 2020 to Dec 2020',
         place: 'Colombia',
-        points: ['Rebuilt the UI of 4+ internal platforms with Atomic Design, Angular and Bootstrap.'],
+        line: 'Rebuilt the UI of 4+ internal platforms with Atomic Design, Angular and Bootstrap.',
       },
       {
         company: 'ASOPENESSA',
         title: 'Frontend Developer',
         period: 'Jan 2019 to Feb 2020',
         place: 'Colombia',
-        points: ['Refactored 20+ class components to React Hooks and built reusable form components with Formik and Yup.'],
+        line: 'Refactored 20+ class components to React Hooks and built reusable form components with Formik and Yup.',
       },
       {
         company: 'Droes',
         title: 'Junior Frontend Developer',
         period: 'Jan 2018 to Dec 2018',
         place: 'Colombia',
-        points: ['Built 10+ UI modules with React and Redux for three internal management systems.'],
+        line: 'Built 10+ UI modules with React and Redux for three internal management systems.',
       },
     ],
   },
