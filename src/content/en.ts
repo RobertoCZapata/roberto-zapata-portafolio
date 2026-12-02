@@ -61,7 +61,6 @@ export const en: Content = {
     title: 'Doit, an AI coach that reads your watch',
     body: 'Co-founder and engineer. A 46-page Next.js web app in production, a React Native app in beta, and one FastAPI backend behind both.',
     cta: 'Read the case study',
-    shotAlt: "Doit's Today screen: the daily verdict with readiness, HRV and sleep, next to the planned session",
   },
   building: {
     heading: 'Also building',

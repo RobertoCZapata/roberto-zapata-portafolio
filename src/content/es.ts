@@ -61,7 +61,6 @@ export const es: Content = {
     title: 'Doit, un coach de IA que lee tu reloj',
     body: 'Cofundador e ingeniero. Una web de 46 páginas en Next.js en producción, una app en React Native en beta y un solo backend en FastAPI para ambas.',
     cta: 'Leer el caso de estudio',
-    shotAlt: 'Pantalla Hoy de Doit: el veredicto del día con readiness, HRV y sueño, junto a la sesión planificada',
   },
   building: {
     heading: 'También construyo',
