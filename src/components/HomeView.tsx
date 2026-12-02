@@ -19,6 +19,10 @@ export function HomeView({ lang, t }: Props) {
     address: { '@type': 'PostalAddress', addressLocality: 'Bucaramanga', addressCountry: 'CO' },
   }
 
+  // The teaser reuses two screenshots of the case study, with their captions as alt text.
+  const desktopShot = t.doit.screens.web.find((shot) => shot.src.endsWith('session-cost.webp'))
+  const phoneShot = t.doit.screens.mobile.find((shot) => shot.src.endsWith('mobile-today.webp'))
+
   return (
     <>
       <SiteHeader lang={lang} t={t} />
@@ -74,14 +78,23 @@ export function HomeView({ lang, t }: Props) {
                 {t.doitTeaser.cta} <span aria-hidden="true">→</span>
               </Link>
             </div>
-            <div className="shot crop">
-              <Image
-                src="/doit/today-verdict.webp"
-                width={2168}
-                height={1392}
-                alt={t.doitTeaser.shotAlt}
-                sizes="(max-width: 760px) 165vw, 1010px"
-              />
+            <div className="teaser-shots">
+              {desktopShot && (
+                <div className="shot desktop">
+                  <Image
+                    src={desktopShot.src}
+                    width={desktopShot.width}
+                    height={desktopShot.height}
+                    alt={desktopShot.alt}
+                    sizes="(max-width: 760px) 80vw, 520px"
+                  />
+                </div>
+              )}
+              {phoneShot && (
+                <div className="shot phone">
+                  <Image src={phoneShot.src} width={phoneShot.width} height={phoneShot.height} alt={phoneShot.alt} sizes="(max-width: 760px) 34vw, 200px" />
+                </div>
+              )}
             </div>
           </div>
         </section>

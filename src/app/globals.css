@@ -372,14 +372,24 @@ ol {
   background: #0a0d18;
 }
 
-/* The teaser shows the top-left of the screenshot enlarged, so the verdict can be read. */
-.shot.crop {
-  aspect-ratio: 16 / 10;
+/* Teaser: a desktop screen with the phone app overlapping its corner. */
+.teaser-shots {
+  position: relative;
+  padding-bottom: 7%;
 }
 
-.shot.crop img {
-  width: 165%;
-  max-width: none;
+.teaser-shots .desktop {
+  width: 84%;
+  aspect-ratio: 6 / 5;
+}
+
+.teaser-shots .phone {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 31%;
+  border-radius: 18px;
+  box-shadow: 0 1.25rem 2.5rem rgb(0 0 0 / 0.55);
 }
 
 .button {
