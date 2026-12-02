@@ -19,6 +19,9 @@ export const en: Content = {
     switchTo: 'Español',
   },
   hero: {
+    kicker: 'Roberto Zapata · Senior Frontend Engineer',
+    cta: 'Email me',
+    secondary: 'Read the Doit case study',
     before: 'Frontend engineer. Built for',
     marked: 'on-sale day.',
     lede: "I'm Roberto Zapata. I build React and TypeScript interfaces on Ticketmaster's Event Discovery Platform, where a major on-sale brings millions of fans to the site at once. Outside work I co-founded Doit, an AI coach for endurance athletes, and I train for triathlons with it.",

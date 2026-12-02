@@ -1,3 +1,5 @@
+import { readFile } from 'node:fs/promises'
+import { join } from 'node:path'
 import { ImageResponse } from 'next/og'
 import { LANGS, getContent, isLang } from '@/content'
 
@@ -9,9 +11,15 @@ export function generateStaticParams() {
   return LANGS.map((lang) => ({ lang }))
 }
 
+// Same face as the site headline. The image is rendered once at build time.
+function loadFont(weight: 700 | 800) {
+  return readFile(join(process.cwd(), `node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-${weight}-normal.woff`))
+}
+
 export default async function OpengraphImage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params
   const t = getContent(isLang(lang) ? lang : 'en')
+  const [bold, extraBold] = await Promise.all([loadFont(700), loadFont(800)])
 
   return new ImageResponse(
     (
@@ -22,27 +30,34 @@ export default async function OpengraphImage({ params }: { params: Promise<{ lan
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          padding: 72,
+          padding: '56px 72px',
           background: '#f1f3ee',
           color: '#0d1014',
+          fontFamily: 'Barlow Condensed',
         }}
       >
-        <div style={{ display: 'flex', fontSize: 30, letterSpacing: 2 }}>ROBERTO ZAPATA · SENIOR FRONTEND ENGINEER</div>
-        <div style={{ display: 'flex', flexDirection: 'column', fontSize: 104, fontWeight: 800, lineHeight: 1, textTransform: 'uppercase' }}>
+        <div style={{ display: 'flex', fontSize: 30, fontWeight: 700, letterSpacing: 3 }}>ROBERTO ZAPATA · SENIOR FRONTEND ENGINEER</div>
+        <div style={{ display: 'flex', flexDirection: 'column', fontSize: 124, fontWeight: 800, lineHeight: 0.9, textTransform: 'uppercase' }}>
           <div style={{ display: 'flex' }}>{t.hero.before}</div>
-          <div style={{ display: 'flex', marginTop: 12 }}>
-            <div style={{ display: 'flex', background: '#e4ff3a', padding: '0 14px' }}>{t.hero.marked}</div>
+          <div style={{ display: 'flex', marginTop: 10 }}>
+            <div style={{ display: 'flex', background: '#e4ff3a', padding: '6px 16px 0' }}>{t.hero.marked}</div>
           </div>
         </div>
-        <div style={{ display: 'flex', gap: 56, fontSize: 30, borderTop: '3px solid #0d1014', paddingTop: 24 }}>
+        <div style={{ display: 'flex', gap: 64, borderTop: '3px solid #0d1014', paddingTop: 20 }}>
           {t.splits.items.map((s) => (
-            <div key={s.label} style={{ display: 'flex', color: '#1b36f5', fontWeight: 700, fontSize: 52 }}>
+            <div key={s.label} style={{ display: 'flex', color: '#1b36f5', fontWeight: 800, fontSize: 60, lineHeight: 1 }}>
               {s.value}
             </div>
           ))}
         </div>
       </div>
     ),
-    size,
+    {
+      ...size,
+      fonts: [
+        { name: 'Barlow Condensed', data: bold, weight: 700, style: 'normal' },
+        { name: 'Barlow Condensed', data: extraBold, weight: 800, style: 'normal' },
+      ],
+    },
   )
 }

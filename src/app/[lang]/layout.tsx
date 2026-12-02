@@ -1,13 +1,9 @@
 import type { Metadata, Viewport } from 'next'
-import { Barlow, Barlow_Condensed, IBM_Plex_Mono } from 'next/font/google'
 import { notFound } from 'next/navigation'
 import { SiteFooter } from '@/components/SiteFooter'
 import { LANGS, SITE_URL, getContent, isLang } from '@/content'
+import { fontVariables } from '../fonts'
 import '../globals.css'
-
-const display = Barlow_Condensed({ subsets: ['latin'], weight: ['700', '800'], variable: '--font-display', display: 'swap' })
-const body = Barlow({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-body', display: 'swap' })
-const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-mono', display: 'swap' })
 
 type Props = { children: React.ReactNode; params: Promise<{ lang: string }> }
 
@@ -48,7 +44,7 @@ export default async function RootLayout({ children, params }: Props) {
   const t = getContent(lang)
 
   return (
-    <html lang={lang} className={`${display.variable} ${body.variable} ${mono.variable}`}>
+    <html lang={lang} className={fontVariables}>
       <body>
         <a className="skip" href="#main">
           {t.nav.skip}
