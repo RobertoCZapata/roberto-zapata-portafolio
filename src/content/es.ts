@@ -162,12 +162,13 @@ export const es: Content = {
   toolkit: {
     heading: 'Herramientas',
     groups: [
-      { name: 'Base', items: ['TypeScript', 'React', 'Next.js', 'Redux Toolkit', 'RTK Query', 'TanStack Query', 'React Native', 'Expo'] },
+      { name: 'Base', items: ['TypeScript', 'React', 'Next.js', 'Redux Toolkit', 'RTK Query', 'TanStack Query', 'React Hook Form', 'React Native', 'Expo', 'Node.js', 'Python'] },
+      { name: 'Backend y datos', items: ['FastAPI', 'LangChain', 'PostgreSQL', 'Redis', 'Drizzle', 'Auth.js'] },
       { name: 'Pruebas', items: ['Jest', 'React Testing Library', 'Playwright', 'Cypress', 'Vitest', 'MSW'] },
       { name: 'Rendimiento y accesibilidad', items: ['Core Web Vitals', 'Code splitting', 'Carga diferida', 'WCAG 2.1 AA', 'HTML semántico', 'ARIA'] },
-      { name: 'Estilos', items: ['CSS', 'Sass', 'Styled Components', 'Tailwind CSS'] },
-      { name: 'Entorno', items: ['GitHub Actions', 'npm workspaces', 'GA4', 'Figma'] },
-      { name: 'Desarrollo asistido por IA', items: ['Claude Code', 'Cursor', 'Desarrollo guiado por specs', 'Model Context Protocol'] },
+      { name: 'Estilos', items: ['CSS', 'Sass', 'Styled Components', 'Tailwind CSS', 'Chakra UI'] },
+      { name: 'Entorno', items: ['GitHub Actions', 'npm workspaces', 'pnpm', 'Turborepo', 'Mapbox', 'GA4', 'Figma'] },
+      { name: 'Desarrollo asistido por IA', items: ['Claude Code', 'Claude API', 'Cursor', 'Desarrollo guiado por specs', 'Model Context Protocol'] },
     ],
     certsHeading: 'Certificaciones',
     certsIssuer: 'Anthropic Academy, 2026',
