@@ -45,7 +45,25 @@ for (const path of ['/en', '/es', '/en/doit', '/es/doit']) {
   })
 }
 
-test('unknown languages return 404', async ({ page }) => {
-  const response = await page.goto('/fr')
-  expect(response?.status()).toBe(404)
+for (const path of ['/fr', '/en/nope']) {
+  test(`${path} returns the site's own 404 page`, async ({ page }) => {
+    const response = await page.goto(path)
+    expect(response?.status()).toBe(404)
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('did not finish')
+    await page.getByRole('link', { name: /Go to the home page/ }).click()
+    await expect(page).toHaveURL(/\/en$/)
+  })
+}
+
+test('the hero offers a way to get in touch', async ({ page }) => {
+  await page.goto('/en')
+  await expect(page.locator('.hero').getByRole('link', { name: /Email me/ })).toHaveAttribute('href', /^mailto:/)
+})
+
+test('pages are served with security headers', async ({ request }) => {
+  const headers = (await request.get('/en')).headers()
+  expect(headers['content-security-policy']).toContain("frame-ancestors 'none'")
+  expect(headers['x-content-type-options']).toBe('nosniff')
+  expect(headers['x-frame-options']).toBe('DENY')
+  expect(headers['referrer-policy']).toBe('strict-origin-when-cross-origin')
 })

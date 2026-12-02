@@ -39,7 +39,7 @@ export interface Shot {
 export interface Content {
   meta: { title: string; description: string; doitTitle: string; doitDescription: string }
   nav: { results: string; doit: string; experience: string; toolkit: string; contact: string; skip: string; switchTo: string }
-  hero: { before: string; marked: string; lede: string }
+  hero: { kicker: string; before: string; marked: string; lede: string; cta: string; secondary: string }
   splits: { heading: string; note: string; items: Split[] }
   doitTeaser: { eyebrow: string; title: string; body: string; cta: string; shotAlt: string }
   building: {

@@ -89,7 +89,7 @@ export function DoitView({ lang, t }: Props) {
               </div>
               <div className="screens-phones">
                 {d.screens.mobile.map((shot) => (
-                  <Figure key={shot.src} shot={shot} sizes="(max-width: 760px) 45vw, 320px" />
+                  <Figure key={shot.src} shot={shot} sizes="(max-width: 760px) 80vw, 320px" />
                 ))}
               </div>
             </div>

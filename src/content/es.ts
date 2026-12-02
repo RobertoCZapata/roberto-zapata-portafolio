@@ -19,6 +19,9 @@ export const es: Content = {
     switchTo: 'English',
   },
   hero: {
+    kicker: 'Roberto Zapata · Ingeniero Frontend Senior',
+    cta: 'Escríbeme',
+    secondary: 'Lee el caso de estudio de Doit',
     before: 'Ingeniero frontend. Listo para',
     marked: 'el día de la venta.',
     lede: 'Soy Roberto Zapata. Construyo interfaces en React y TypeScript para la plataforma Event Discovery de Ticketmaster, donde una venta grande trae a millones de fans al sitio al mismo tiempo. Fuera del trabajo cofundé Doit, un coach de IA para deportistas de resistencia, y con él entreno para triatlones.',

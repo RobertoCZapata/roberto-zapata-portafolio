@@ -25,10 +25,17 @@ export function HomeView({ lang, t }: Props) {
       <main id="main">
         <section className="hero">
           <div className="wrap">
+            <p className="label">{t.hero.kicker}</p>
             <h1 className="display">
               {t.hero.before} <span className="mark">{t.hero.marked}</span>
             </h1>
             <p className="lede">{t.hero.lede}</p>
+            <p className="hero-actions">
+              <a className="button ink" href={`mailto:${profile.email}`}>
+                {t.hero.cta} <span aria-hidden="true">→</span>
+              </a>
+              <Link href={`/${lang}/doit`}>{t.hero.secondary}</Link>
+            </p>
           </div>
         </section>
 
@@ -67,13 +74,13 @@ export function HomeView({ lang, t }: Props) {
                 {t.doitTeaser.cta} <span aria-hidden="true">→</span>
               </Link>
             </div>
-            <div className="shot">
+            <div className="shot crop">
               <Image
                 src="/doit/today-verdict.webp"
                 width={2168}
                 height={1392}
                 alt={t.doitTeaser.shotAlt}
-                sizes="(max-width: 760px) 100vw, 640px"
+                sizes="(max-width: 760px) 165vw, 1010px"
               />
             </div>
           </div>
