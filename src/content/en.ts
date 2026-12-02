@@ -162,12 +162,13 @@ export const en: Content = {
   toolkit: {
     heading: 'Toolkit',
     groups: [
-      { name: 'Core', items: ['TypeScript', 'React', 'Next.js', 'Redux Toolkit', 'RTK Query', 'TanStack Query', 'React Native', 'Expo'] },
+      { name: 'Core', items: ['TypeScript', 'React', 'Next.js', 'Redux Toolkit', 'RTK Query', 'TanStack Query', 'React Hook Form', 'React Native', 'Expo', 'Node.js', 'Python'] },
+      { name: 'Backend and data', items: ['FastAPI', 'LangChain', 'PostgreSQL', 'Redis', 'Drizzle', 'Auth.js'] },
       { name: 'Testing', items: ['Jest', 'React Testing Library', 'Playwright', 'Cypress', 'Vitest', 'MSW'] },
       { name: 'Performance and accessibility', items: ['Core Web Vitals', 'Code splitting', 'Lazy loading', 'WCAG 2.1 AA', 'Semantic HTML', 'ARIA'] },
-      { name: 'Styling', items: ['CSS', 'Sass', 'Styled Components', 'Tailwind CSS'] },
-      { name: 'Tooling', items: ['GitHub Actions', 'npm workspaces', 'GA4', 'Figma'] },
-      { name: 'AI-assisted development', items: ['Claude Code', 'Cursor', 'Spec-driven development', 'Model Context Protocol'] },
+      { name: 'Styling', items: ['CSS', 'Sass', 'Styled Components', 'Tailwind CSS', 'Chakra UI'] },
+      { name: 'Tooling', items: ['GitHub Actions', 'npm workspaces', 'pnpm', 'Turborepo', 'Mapbox', 'GA4', 'Figma'] },
+      { name: 'AI-assisted development', items: ['Claude Code', 'Claude API', 'Cursor', 'Spec-driven development', 'Model Context Protocol'] },
     ],
     certsHeading: 'Certifications',
     certsIssuer: 'Anthropic Academy, 2026',
